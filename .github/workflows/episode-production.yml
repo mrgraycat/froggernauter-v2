@@ -26,7 +26,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   produce:
-    if: github.repository == 'mrgraycat/froggernauter-v2'
+    if: github.repository == 'mrgraycat/froggernauter-v2' && github.ref_name != 'preview/ep04-jurassic-giants'
     runs-on: ubuntu-latest
     timeout-minutes: 360
     steps:

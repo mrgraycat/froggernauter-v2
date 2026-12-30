@@ -16,7 +16,7 @@
 
 **L07:** Now something else cuts through the ferns. Allosaurus. Nearly ten metres long.
 
-**L08:** A predator this big hunted other large dinosaurs, including Stegosaurus. Lovely company.
+**L08:** Stegosaurus and sauropods were on the menu. Bite marks survive; whether it killed them or scavenged? The fossils don't settle it.
 
 **L09:** But don't call this a documented showdown. These shots reconstruct an imagined moment.
 
