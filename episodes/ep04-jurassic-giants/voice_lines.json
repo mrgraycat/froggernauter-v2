@@ -1,18 +1,18 @@
 {
   "lines": [
-    {"name":"L01","seed":21,"text":"The trees have gone quiet, mate. That's usually when something enormous arrives."},
-    {"name":"L02","seed":21,"text":"Keep low. A Diplodocus is coming through, and its tail has blocked the only track."},
-    {"name":"L03","seed":21,"text":"Twenty-six metres from nose to whip-tail. Not exactly subtle, is it, mate?"},
-    {"name":"L04","seed":21,"text":"You're in the Late Jurassic, between 152 and 145 million years ago."},
-    {"name":"L05","seed":21,"text":"That neck reaches high and low vegetation without asking its feet to follow."},
-    {"name":"L06","seed":21,"text":"It isn't a crane, mate; it's a whole moving horizon above your head."},
-    {"name":"L07","seed":21,"text":"Now something else cuts through the ferns. Allosaurus. Nearly ten metres long."},
-    {"name":"L08","seed":21,"text":"Stegosaurus and sauropods were on the menu. Bite marks survive; whether it killed them or scavenged? The fossils don't settle it."},
-    {"name":"L09","seed":21,"text":"But don't call this a documented showdown. These shots reconstruct an imagined moment."},
-    {"name":"L10","seed":21,"text":"The giant turns; its whip-tail sweeps across your path and the hunter watches."},
-    {"name":"L11","seed":21,"text":"You're wedged between a trunk and two animals built for very different jobs."},
+    {"name":"L01","seed":21,"text":"The trees have gone quiet, mate. Hot fern stink catches your throat. Something enormous is coming."},
+    {"name":"L02","seed":21,"text":"Keep low. A Diplodocus blocks the track; feel each footfall shake the soil."},
+    {"name":"L03","seed":21,"text":"Twenty-six metres from nose to whip-tail. Subtle as a bloody cliff, mate."},
+    {"name":"L04","seed":21,"text":"Late Jurassic: Diplodocus lived 152 to 145 million years ago."},
+    {"name":"L05","seed":21,"text":"That neck reaches high and low vegetation while its feet stay put."},
+    {"name":"L06","seed":21,"text":"A moving horizon above your head—not a bloody crane."},
+    {"name":"L07","seed":21,"text":"Now the ferns part. Allosaurus: nearly ten metres long."},
+    {"name":"L08","seed":21,"text":"Stegosaurus and Diplodocus were on the menu. Bite marks don't settle hunting or scavenging."},
+    {"name":"L09","seed":21,"text":"No fossil records this exact showdown. This scene's an imagined reconstruction."},
+    {"name":"L10","seed":21,"text":"The Diplodocus turns; its whip-tail sweeps across your path as the hunter watches."},
+    {"name":"L11","seed":21,"text":"You're wedged between a trunk and two animals built for different jobs."},
     {"name":"L12","seed":21,"text":"Freeze by the tree or dash for the water? Pick your disaster and defend it."},
-    {"name":"L13","seed":21,"text":"Follow for the Cretaceous. The next footprint belongs to something with no patience."},
+    {"name":"L13","seed":21,"text":"Follow for the Cretaceous. Next footprint belongs to something with no patience."},
     {"name":"L14","seed":21,"text":"Because when the forest goes quiet, mate, just"}
   ]
 }
