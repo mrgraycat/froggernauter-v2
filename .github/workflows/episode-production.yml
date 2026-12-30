@@ -1,0 +1,22 @@
+name: Episode production launcher
+on:
+  push:
+    branches:
+      - preview/ep05-cretaceous-hell
+    paths:
+      - '.github/workflows/episode-production.yml'
+      - 'episodes/ep05-cretaceous-hell/**'
+      - 'scripts/**'
+      - 'assets/**'
+      - 'voice/ben-barkimedes-ref-clip.wav'
+      - 'requirements.txt'
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+jobs:
+  produce:
+    uses: mrgraycat/froggernauter-v2/.github/workflows/episode-production.yml@preview/ep04-jurassic-giants
+    permissions:
+      contents: write
+      issues: write
