@@ -1,0 +1,17 @@
+{
+  "lines": [
+    {"name":"L01","seed":21,"text":"Your radio's gone quiet, mate. Then the seabed drops away."},
+    {"name":"L02","seed":21,"text":"We're over Challenger Deep, in the Mariana Trench—the deepest point in the ocean."},
+    {"name":"L03","seed":21,"text":"NOAA's estimate: ten thousand nine hundred thirty-five metres down."},
+    {"name":"L04","seed":21,"text":"That's not a neat pit. The trench is a living landscape of ridges and plunging slopes."},
+    {"name":"L05","seed":21,"text":"At 8,336 metres, a snailfish holds the deepest confirmed fish sighting."},
+    {"name":"L06","seed":21,"text":"That fish record ends far above the floor. It doesn't prove the depths below are empty."},
+    {"name":"L07","seed":21,"text":"Pressure climbs with every metre. Your imaginary sub's lamps catch only a tiny patch."},
+    {"name":"L08","seed":21,"text":"Most of the seafloor isn't mapped in high resolution; some of this dark is a map's blind spot."},
+    {"name":"L09","seed":21,"text":"A small invertebrate drifts through the beam. One glimpse isn't the whole ecosystem."},
+    {"name":"L10","seed":21,"text":"The descent is reconstructed; the depth estimate and fish record are real."},
+    {"name":"L11","seed":21,"text":"Would you send a robot deeper, or call the climb back up? Pick one."},
+    {"name":"L12","seed":21,"text":"Follow for Deadliest Islands, where a rare resident's protected home is no tourist dare."},
+    {"name":"L13","seed":21,"text":"And when the radio goes quiet, mate, just"}
+  ]
+}
