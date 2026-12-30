@@ -1,0 +1,18 @@
+{
+  "lines": [
+    {"name":"L01","file":"voice/L01.wav","text":"The trees have gone quiet, mate. That's usually when something enormous arrives.","segment":"body","pose":"shocked","era":"LATE JURASSIC","badge":"LISTEN","source":"NHM JURASSIC","depth_start":1,"depth_end":1},
+    {"name":"L02","file":"voice/L02.wav","text":"Keep low. A Diplodocus is coming through, and its tail has blocked the only track.","segment":"body","pose":"pointing","era":"LATE JURASSIC","badge":"DIPLODOCUS","source":"NHM DINO DIR","depth_start":2,"depth_end":2},
+    {"name":"L03","file":"voice/L03.wav","text":"Twenty-six metres from nose to whip-tail. Not exactly subtle, is it, mate?","segment":"body","pose":"deadpan","era":"LATE JURASSIC","badge":"26-METRE GIANT","source":"NHM DINO DIR","depth_start":3,"depth_end":3},
+    {"name":"L04","file":"voice/L04.wav","text":"You're in the Late Jurassic, between 152 and 145 million years ago.","segment":"body","pose":"talking","era":"LATE JURASSIC","badge":"152–145 MYA","source":"NHM JURASSIC","depth_start":4,"depth_end":4},
+    {"name":"L05","file":"voice/L05.wav","text":"That neck reaches high and low vegetation without asking its feet to follow.","segment":"body","pose":"pointing","era":"LATE JURASSIC","badge":"LONG NECK","source":"NHM DINO DIR","depth_start":5,"depth_end":5},
+    {"name":"L06","file":"voice/L06.wav","text":"It isn't a crane, mate; it's a whole moving horizon above your head.","segment":"body","pose":"talking","era":"LATE JURASSIC","badge":"MOVING HORIZON","source":"NHM DINO DIR","depth_start":6,"depth_end":6},
+    {"name":"L07","file":"voice/L07.wav","text":"Now something else cuts through the ferns. Allosaurus. Nearly ten metres long.","segment":"body","pose":"shocked","era":"LATE JURASSIC","badge":"ALLOSAURUS","source":"NHM JURASSIC","depth_start":7,"depth_end":7},
+    {"name":"L08","file":"voice/L08.wav","text":"A predator this big hunted other large dinosaurs, including Stegosaurus. Lovely company.","segment":"body","pose":"pointing","era":"LATE JURASSIC","badge":"PREDATOR","source":"NHM JURASSIC","depth_start":8,"depth_end":8},
+    {"name":"L09","file":"voice/L09.wav","text":"But don't call this a documented showdown. These shots reconstruct an imagined moment.","segment":"body","pose":"deadpan","era":"LATE JURASSIC","badge":"RECONSTRUCTION","source":"NHM JURASSIC","depth_start":9,"depth_end":9},
+    {"name":"L10","file":"voice/L10.wav","text":"The giant turns; its whip-tail sweeps across your path and the hunter watches.","segment":"body","pose":"shocked","era":"LATE JURASSIC","badge":"WHIP-TAIL","source":"NHM DINO DIR","depth_start":10,"depth_end":10},
+    {"name":"L11","file":"voice/L11.wav","text":"You're wedged between a trunk and two animals built for very different jobs.","segment":"body","pose":"talking","era":"LATE JURASSIC","badge":"YOUR POSITION","source":"","depth_start":11,"depth_end":11},
+    {"name":"L12","file":"voice/L12.wav","text":"Freeze by the tree or dash for the water? Pick your disaster and defend it.","segment":"body","pose":"deadpan","era":"LATE JURASSIC","badge":"YOUR CALL","source":"","depth_start":12,"depth_end":12},
+    {"name":"L13","file":"voice/L13.wav","text":"Follow for the Cretaceous. The next footprint belongs to something with no patience.","segment":"body","pose":"pointing","era":"LATE JURASSIC","badge":"NEXT: CRETACEOUS","source":"","depth_start":13,"depth_end":13},
+    {"name":"L14","file":"voice/L14.wav","text":"Because when the forest goes quiet, mate, just","segment":"loop_bridge","pose":"deadpan","era":"LATE JURASSIC","badge":"QUIET FOREST","source":"","depth_start":14,"depth_end":14}
+  ]
+}
