@@ -1,0 +1,39 @@
+name: Episode production launcher
+on:
+  push:
+    branches:
+      - preview/ep09-deadliest-islands
+    paths:
+      - '.github/workflows/episode-production.yml'
+      - 'episodes/ep09-deadliest-islands/**'
+      - 'scripts/**'
+      - 'assets/**'
+      - 'voice/ben-barkimedes-ref-clip.wav'
+      - 'requirements.txt'
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+jobs:
+  check_clips:
+    runs-on: ubuntu-latest
+    outputs:
+      ready: ${{ steps.check.outputs.ready }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wait for all ten clips before rendering
+        id: check
+        shell: bash
+        run: |
+          ready=true
+          for n in $(seq -w 1 10); do
+            if [ ! -s "episodes/ep09-deadliest-islands/clips/$n.mp4" ]; then ready=false; break; fi
+          done
+          echo "ready=$ready" >> "$GITHUB_OUTPUT"
+  produce:
+    needs: check_clips
+    if: needs.check_clips.outputs.ready == 'true'
+    uses: mrgraycat/froggernauter-v2/.github/workflows/episode-production.yml@preview/ep04-jurassic-giants
+    permissions:
+      contents: write
+      issues: write

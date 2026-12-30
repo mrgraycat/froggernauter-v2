@@ -1,0 +1,17 @@
+{
+  "lines": [
+    {"name":"L01","file":"voice/L01.wav","text":"Looks quiet from out here, mate. That's why you stay offshore.","segment":"body","pose":"deadpan","era":"QUEIMADA GRANDE","badge":"STAY OFFSHORE","source":"","depth_start":33,"depth_end":33},
+    {"name":"L02","file":"voice/L02.wav","text":"Ilha da Queimada Grande sits 33 kilometres off São Paulo, Brazil.","segment":"body","pose":"pointing","era":"QUEIMADA GRANDE","badge":"33 KM OFFSHORE","source":"SALLES-OLIVEIRA 2020","depth_start":33,"depth_end":33},
+    {"name":"L03","file":"voice/L03.wav","text":"The island covers about 0.43 square kilometres; its golden lancehead lives nowhere else.","segment":"body","pose":"talking","era":"QUEIMADA GRANDE","badge":"0.43 KM² • ENDEMIC","source":"SALLES-OLIVEIRA 2020","depth_start":33,"depth_end":33},
+    {"name":"L04","file":"voice/L04.wav","text":"This snake is critically endangered. The island isn't a dare or tourist stop.","segment":"body","pose":"shocked","era":"QUEIMADA GRANDE","badge":"CRITICALLY ENDANGERED","source":"SALLES-OLIVEIRA 2020","depth_start":33,"depth_end":33},
+    {"name":"L05","file":"voice/L05.wav","text":"Access is restricted to authorized researchers. This habitat needs distance, not crowds.","segment":"body","pose":"deadpan","era":"QUEIMADA GRANDE","badge":"RESTRICTED ACCESS","source":"SALLES-OLIVEIRA 2020","depth_start":33,"depth_end":33},
+    {"name":"L06","file":"voice/L06.wav","text":"Forget the clickbait. The science is about a rare species and a fragile range.","segment":"body","pose":"talking","era":"QUEIMADA GRANDE","badge":"FRAGILE RANGE","source":"SALLES-OLIVEIRA 2020","depth_start":33,"depth_end":33},
+    {"name":"L07","file":"voice/L07.wav","text":"No handling, no collecting; keep your camera over water and leave wildlife alone.","segment":"body","pose":"pointing","era":"QUEIMADA GRANDE","badge":"OBSERVE FROM AFAR","source":"SALLES-OLIVEIRA 2020","depth_start":33,"depth_end":33},
+    {"name":"L08","file":"voice/L08.wav","text":"Researchers study its genetics and manage captive animals for conservation.","segment":"body","pose":"talking","era":"QUEIMADA GRANDE","badge":"CONSERVATION STUDY","source":"SALLES-OLIVEIRA 2020","depth_start":33,"depth_end":33},
+    {"name":"L09","file":"voice/L09.wav","text":"The close encounter is staged. The conservation status is not.","segment":"body","pose":"deadpan","era":"QUEIMADA GRANDE","badge":"RECONSTRUCTION","source":"SALLES-OLIVEIRA 2020","depth_start":33,"depth_end":33},
+    {"name":"L10","file":"voice/L10.wav","text":"One step onto the island could add pressure to a habitat already under threat.","segment":"body","pose":"shocked","era":"QUEIMADA GRANDE","badge":"KEEP DISTANCE","source":"SALLES-OLIVEIRA 2020","depth_start":33,"depth_end":33},
+    {"name":"L11","file":"voice/L11.wav","text":"Would you rather see this snake up close, or leave it undisturbed? Pick protection.","segment":"body","pose":"deadpan","era":"QUEIMADA GRANDE","badge":"YOUR CALL","source":"","depth_start":33,"depth_end":33},
+    {"name":"L12","file":"voice/L12.wav","text":"Follow for Earth one hundred million years from now—a map nobody can draw with certainty.","segment":"body","pose":"pointing","era":"QUEIMADA GRANDE","badge":"NEXT: FUTURE EARTH","source":"","depth_start":33,"depth_end":33},
+    {"name":"L13","file":"voice/L13.wav","text":"And when the island looks quiet, mate, just","segment":"loop_bridge","pose":"deadpan","era":"QUEIMADA GRANDE","badge":"STAY OFFSHORE","source":"","depth_start":33,"depth_end":33}
+  ]
+}
