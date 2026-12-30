@@ -1,0 +1,17 @@
+{
+  "lines": [
+    {"name":"L01","file":"voice/L01.wav","text":"Oi, the river's gone still. That shape across the bank isn't a stump.","segment":"body","pose":"shocked","era":"LATE CRETACEOUS","badge":"HELL CREEK","source":"AUSTRALIAN MUSEUM","depth_start":1,"depth_end":1},
+    {"name":"L02","file":"voice/L02.wav","text":"Hell Creek, Montana. A fossil ground where the first partial T. rex skeleton was found.","segment":"body","pose":"pointing","era":"LATE CRETACEOUS","badge":"HELL CREEK","source":"AUSTRALIAN MUSEUM","depth_start":2,"depth_end":2},
+    {"name":"L03","file":"voice/L03.wav","text":"Late Cretaceous North America, between 68 and 66 million years ago.","segment":"body","pose":"talking","era":"LATE CRETACEOUS","badge":"68–66 MYA","source":"AUSTRALIAN MUSEUM","depth_start":3,"depth_end":3},
+    {"name":"L04","file":"voice/L04.wav","text":"Tyrannosaurus rex could reach 12.3 metres, with a head around one and a half.","segment":"body","pose":"pointing","era":"LATE CRETACEOUS","badge":"12.3-METRE REX","source":"AUSTRALIAN MUSEUM","depth_start":4,"depth_end":4},
+    {"name":"L05","file":"voice/L05.wav","text":"Sixty teeth, each around thirty centimetres including the roots. Mate, mind your distance.","segment":"body","pose":"shocked","era":"LATE CRETACEOUS","badge":"30-CM TEETH","source":"AUSTRALIAN MUSEUM","depth_start":5,"depth_end":5},
+    {"name":"L06","file":"voice/L06.wav","text":"It might hunt large dinosaurs, or scavenge. Not picky about how dinner arrives.","segment":"body","pose":"deadpan","era":"LATE CRETACEOUS","badge":"HUNTER / SCAVENGER","source":"AUSTRALIAN MUSEUM","depth_start":6,"depth_end":6},
+    {"name":"L07","file":"voice/L07.wav","text":"The reeds move. It doesn't roar; it turns that huge head toward your track.","segment":"body","pose":"shocked","era":"LATE CRETACEOUS","badge":"HEAD TURN","source":"","depth_start":7,"depth_end":7},
+    {"name":"L08","file":"voice/L08.wav","text":"That mud bank is your only cover, and it's thinner than your nerve.","segment":"body","pose":"pointing","era":"LATE CRETACEOUS","badge":"YOUR COVER","source":"","depth_start":8,"depth_end":8},
+    {"name":"L09","file":"voice/L09.wav","text":"This chase, the weather and the animal's exact behavior are dramatized, not a fossil event.","segment":"body","pose":"deadpan","era":"LATE CRETACEOUS","badge":"DRAMATIZATION","source":"","depth_start":9,"depth_end":9},
+    {"name":"L10","file":"voice/L10.wav","text":"Its jaw works. The river is open. The tree is narrow. Very helpful, that.","segment":"body","pose":"talking","era":"LATE CRETACEOUS","badge":"ESCAPE ROUTES","source":"","depth_start":10,"depth_end":10},
+    {"name":"L11","file":"voice/L11.wav","text":"Cross open water or stay frozen? What would you bet your last boot on?","segment":"body","pose":"deadpan","era":"LATE CRETACEOUS","badge":"YOUR CALL","source":"","depth_start":11,"depth_end":11},
+    {"name":"L12","file":"voice/L12.wav","text":"Follow for the Cambrian. Next, something with an unreasonable number of eyes watches you back.","segment":"body","pose":"pointing","era":"LATE CRETACEOUS","badge":"NEXT: CAMBRIAN","source":"","depth_start":12,"depth_end":12},
+    {"name":"L13","file":"voice/L13.wav","text":"Because when the river goes quiet in Hell Creek, mate, you","segment":"loop_bridge","pose":"deadpan","era":"LATE CRETACEOUS","badge":"QUIET RIVER","source":"","depth_start":13,"depth_end":13}
+  ]
+}
