@@ -5,10 +5,18 @@ on:
       - 'preview/ep04-jurassic-giants'
       - 'preview/ep05-cretaceous-hell'
       - 'preview/ep06-cambrian-weirdos'
+      - 'preview/ep07-permian-extinction'
+      - 'preview/ep08-deepest-mariana-trench'
+      - 'preview/ep09-deadliest-islands'
+      - 'preview/ep10-earth-100m-years-future'
     paths:
       - 'episodes/ep04-jurassic-giants/CLIPS.md'
       - 'episodes/ep05-cretaceous-hell/CLIPS.md'
       - 'episodes/ep06-cambrian-weirdos/CLIPS.md'
+      - 'episodes/ep07-permian-extinction/CLIPS.md'
+      - 'episodes/ep08-deepest-mariana-trench/CLIPS.md'
+      - 'episodes/ep09-deadliest-islands/CLIPS.md'
+      - 'episodes/ep10-earth-100m-years-future/CLIPS.md'
 permissions:
   contents: read
   issues: write
