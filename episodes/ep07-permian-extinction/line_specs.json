@@ -1,0 +1,17 @@
+{
+  "lines": [
+    {"name":"L01","file":"voice/L01.wav","text":"The sea's gone quiet, mate. Now the horizon glows.","segment":"body","pose":"shocked","era":"END PERMIAN","badge":"QUIET SEA","source":"","depth_start":252,"depth_end":252},
+    {"name":"L02","file":"voice/L02.wav","text":"About 252 million years ago: the end-Permian, the biggest known marine biocrisis.","segment":"body","pose":"talking","era":"END PERMIAN","badge":"252 MYA","source":"SHEN ET AL 2019","depth_start":252,"depth_end":252},
+    {"name":"L03","file":"voice/L03.wav","text":"Roughly nine in ten marine invertebrate taxa disappear. Not all life, but an ocean remade.","segment":"body","pose":"pointing","era":"END PERMIAN","badge":"MARINE LOSS","source":"SHEN ET AL 2019","depth_start":252,"depth_end":252},
+    {"name":"L04","file":"voice/L04.wav","text":"Far away, Siberian Traps volcanism leaves a signal in the rocks.","segment":"body","pose":"shocked","era":"END PERMIAN","badge":"SIBERIAN TRAPS","source":"SHEN ET AL 2019","depth_start":252,"depth_end":252},
+    {"name":"L05","file":"voice/L05.wav","text":"Mercury rises across marine sites near the boundary, supporting a volcanic link.","segment":"body","pose":"pointing","era":"END PERMIAN","badge":"MERCURY SIGNAL","source":"SHEN ET AL 2019","depth_start":252,"depth_end":252},
+    {"name":"L06","file":"voice/L06.wav","text":"But this wasn't necessarily one instant. Deep-water signals begin tens of thousands of years earlier.","segment":"body","pose":"talking","era":"END PERMIAN","badge":"DEEP-WATER RECORD","source":"SHEN ET AL 2019","depth_start":252,"depth_end":252},
+    {"name":"L07","file":"voice/L07.wav","text":"Shallow and deep records don't line up perfectly; the extinction's timing may differ by place.","segment":"body","pose":"deadpan","era":"END PERMIAN","badge":"TIMING VARIES","source":"SHEN ET AL 2019","depth_start":252,"depth_end":252},
+    {"name":"L08","file":"voice/L08.wav","text":"The study points to oxygen and sulphur stress, though scientists still debate the full chain.","segment":"body","pose":"talking","era":"END PERMIAN","badge":"OXYGEN STRESS","source":"SHEN ET AL 2019","depth_start":252,"depth_end":252},
+    {"name":"L09","file":"voice/L09.wav","text":"A survivor cuts through dark water. Your footing's gone; ash blots out the sun.","segment":"body","pose":"shocked","era":"END PERMIAN","badge":"SURVIVOR","source":"","depth_start":252,"depth_end":252},
+    {"name":"L10","file":"voice/L10.wav","text":"This scene is a reconstruction, not one fossilized moment.","segment":"body","pose":"deadpan","era":"END PERMIAN","badge":"RECONSTRUCTION","source":"","depth_start":252,"depth_end":252},
+    {"name":"L11","file":"voice/L11.wav","text":"Would you flee the shore or hide below when the sky turns red? Pick your route.","segment":"body","pose":"pointing","era":"END PERMIAN","badge":"YOUR CALL","source":"","depth_start":252,"depth_end":252},
+    {"name":"L12","file":"voice/L12.wav","text":"Follow for the Mariana Trench, where the fish record stops far above the floor.","segment":"body","pose":"talking","era":"END PERMIAN","badge":"NEXT: MARIANA","source":"","depth_start":252,"depth_end":252},
+    {"name":"L13","file":"voice/L13.wav","text":"And when the sea goes quiet, mate, just","segment":"loop_bridge","pose":"deadpan","era":"END PERMIAN","badge":"QUIET SEA","source":"","depth_start":252,"depth_end":252}
+  ]
+}
