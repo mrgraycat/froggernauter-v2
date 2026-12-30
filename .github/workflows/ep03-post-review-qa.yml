@@ -1,0 +1,83 @@
+name: Episode 3 post-review QA
+on:
+  push:
+    branches:
+      - preview/ep03-ice-age
+    paths:
+      - '.github/workflows/ep03-post-review-qa.yml'
+permissions:
+  actions: read
+  contents: read
+jobs:
+  post-review-qa:
+    if: github.repository == 'mrgraycat/froggernauter-v2'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      EP: episodes/ep03-ice-age
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: preview/ep03-ice-age
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install QA dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          python -m pip install --upgrade pip
+          pip install 'numpy>=1.26,<2' 'opencv-python-headless<4.12' 'Pillow>=10.0' 'soundfile>=0.12'
+          pip install -r requirements.txt
+      - name: Download the approved producer preview
+        uses: actions/download-artifact@v4
+        with:
+          name: ep03-ice-age-producer-preview
+          path: /tmp/ep03-preview
+          repository: mrgraycat/froggernauter-v2
+          run-id: 52853869854
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Place preview for QA
+        run: |
+          video_path="$(find /tmp/ep03-preview -type f -name '*.mp4' -print -quit)"
+          test -n "$video_path"
+          mkdir -p "$EP/out"
+          cp "$video_path" "$EP/out/ep03-ice-age.mp4"
+      - name: Run post-review video QA
+        run: python scripts/make_qa_stills.py --episode "$EP"
+      - name: Run repository lint
+        if: always()
+        run: python scripts/lint_repo.py
+      - name: Summarize QA results
+        if: always()
+        run: |
+          if test -f "$EP/qa/qa_report.json"; then
+            python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          from pathlib import Path
+          report = json.loads(Path('episodes/ep03-ice-age/qa/qa_report.json').read_text())
+          print('## Episode 3 post-review QA')
+          print(f"- Duration: {report.get('duration_s')} s")
+          print(f"- Mean loudness: {report.get('mean_volume_db')} dB")
+          print(f"- Peak: {report.get('max_volume_db')} dB")
+          print(f"- File size: {report.get('size_mb')} MB")
+          print(f"- Decode: {report.get('decode')}")
+          print(f"- Auto-checks passed: {report.get('all_auto_checks_pass')}")
+          print(f"- Failed checks: {[name for name, passed in report.get('checks', {}).items() if not passed]}")
+          PY
+          else
+            echo 'QA report was not produced.' >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Upload post-review QA stills and report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ep03-ice-age-post-review-qa
+          path: |
+            episodes/ep03-ice-age/qa/contact_sheet.jpg
+            episodes/ep03-ice-age/qa/hud_max_width.jpg
+            episodes/ep03-ice-age/qa/loop_seam.jpg
+            episodes/ep03-ice-age/qa/qa_report.json
+          if-no-files-found: warn
+          retention-days: 7
