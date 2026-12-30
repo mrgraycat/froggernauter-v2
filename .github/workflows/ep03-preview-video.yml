@@ -1,0 +1,73 @@
+name: Episode 3 producer preview
+on:
+  push:
+    branches:
+      - preview/ep03-ice-age
+    paths:
+      - '.github/workflows/ep03-preview-video.yml'
+permissions:
+  contents: read
+jobs:
+  render-preview:
+    if: github.repository == 'mrgraycat/froggernauter-v2'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      EP: episodes/ep03-ice-age
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: preview/ep03-ice-age
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install render dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          python -m pip install --upgrade pip
+          pip install 'numpy>=1.26,<2' 'opencv-python-headless<4.12' 'Pillow>=10.0' 'soundfile>=0.12'
+          pip install -r requirements.txt
+      - name: Pad standalone voice to the next frame boundary
+        run: |
+          python - <<'PY'
+          import json, math
+          from pathlib import Path
+          import numpy as np
+          import soundfile as sf
+
+          ep = Path('episodes/ep03-ice-age')
+          vo_path = ep / 'audio/standalone_vo.wav'
+          timeline_path = ep / 'audio/vo_timeline.json'
+          audio, sr = sf.read(vo_path, dtype='float32')
+          timeline = json.loads(timeline_path.read_text())
+          fps = int(timeline.get('fps', 30))
+          if sr % fps:
+              raise ValueError(f'{sr} Hz audio cannot be aligned evenly to {fps} fps')
+          samples_per_frame = sr // fps
+          target_frames = math.ceil(len(audio) / samples_per_frame)
+          pad_samples = target_frames * samples_per_frame - len(audio)
+          if pad_samples:
+              pad_width = ((0, pad_samples),) + ((0, 0),) * (audio.ndim - 1)
+              audio = np.pad(audio, pad_width)
+              sf.write(vo_path, audio, sr, subtype='PCM_16')
+          timeline['total_duration_s'] = round(target_frames / fps, 3)
+          timeline['n_frames'] = target_frames
+          frame_rms = list(timeline.get('frame_rms', []))[:target_frames]
+          frame_rms.extend([0.0] * (target_frames - len(frame_rms)))
+          timeline['frame_rms'] = frame_rms
+          timeline_path.write_text(json.dumps(timeline, indent=2))
+          print(f'Producer preview duration: {target_frames / fps:.3f}s ({pad_samples} silent samples added)')
+          PY
+      - name: Extract animation assets
+        run: python scripts/extract_fn_anim.py
+      - name: Render standalone preview only
+        run: python scripts/assemble_short.py --storyboard "$EP/storyboard.json" --mode standalone --crf 21
+      - name: Upload producer preview before QA
+        uses: actions/upload-artifact@v4
+        with:
+          name: ep03-ice-age-producer-preview
+          path: episodes/ep03-ice-age/out/ep03-ice-age.mp4
+          if-no-files-found: error
+          retention-days: 7
