@@ -1,0 +1,149 @@
+{
+  "note": "Pilot #1 final line selection (reference format for line_specs.json). Raw per-line WAVs are not committed to keep the repo lean; the polished standalone/main_body/loop_bridge VO stems are in audio/.",
+  "lines": [
+    {
+      "name": "L01_hook",
+      "file": "voice/L01_hook.wav",
+      "text": "This prehistoric ocean isn't what's waiting underneath you. Oi. Look down.",
+      "segment": "body",
+      "pose": "talking",
+      "depth_start": 0,
+      "depth_end": 45,
+      "era": "SURFACE DROP",
+      "badge": "ABYSSAL POV",
+      "source": ""
+    },
+    {
+      "name": "L02_sensory",
+      "file": "voice/L02_sensory.wav",
+      "text": "Your boots aren't touching bottom. Feel that cold current tugging at your ankles?",
+      "segment": "body",
+      "pose": "deadpan",
+      "depth_start": 45,
+      "depth_end": 140,
+      "era": "SINKING FAST",
+      "badge": "OPEN OCEAN",
+      "source": ""
+    },
+    {
+      "name": "S03_dunk",
+      "file": "voice_short/S03_dunk.wav",
+      "text": "Three hundred sixty million years ago. Thirteen-foot Dunkleosteus. Bone blades packing five thousand Newtons.",
+      "segment": "body",
+      "pose": "pointing",
+      "depth_start": 140,
+      "depth_end": 320,
+      "era": "DEVONIAN • 360M YRS",
+      "badge": "DUNKLEOSTEUS • 5,000+ N",
+      "source": "Engelman 2023; Anderson 2007"
+    },
+    {
+      "name": "L05_loop_mosa",
+      "file": "voice/L05_loop_mosa.wav",
+      "text": "Reckon that armored jaw finishes you? Wrong. Look fifty feet below it.",
+      "segment": "body",
+      "pose": "deadpan",
+      "depth_start": 320,
+      "depth_end": 520,
+      "era": "DEPTH ALERT",
+      "badge": "TARGET BELOW",
+      "source": ""
+    },
+    {
+      "name": "T05_mosa",
+      "file": "voice_tight/T05_mosa.wav",
+      "text": "Late Cretaceous, mate. Forty-foot Mosasaurus. Extra teeth in the roof of its mouth so you only go down.",
+      "segment": "body",
+      "pose": "shocked",
+      "depth_start": 520,
+      "depth_end": 880,
+      "era": "CRETACEOUS • 66M YRS",
+      "badge": "MOSASAURUS • 40 FT",
+      "source": "Natural History Museum UK"
+    },
+    {
+      "name": "L08_loop_abyss",
+      "file": "voice/L08_loop_abyss.wav",
+      "text": "Still holding your breath? Don't bother. Keep sinking.",
+      "segment": "body",
+      "pose": "deadpan",
+      "depth_start": 880,
+      "depth_end": 1350,
+      "era": "TWILIGHT ZONE",
+      "badge": "OXYGEN LOW",
+      "source": ""
+    },
+    {
+      "name": "S07_livy",
+      "file": "voice_short/S07_livy.wav",
+      "text": "Twelve million years ago. Fifty-foot killer whale Livyatan. Fourteen-inch teeth. Biggest tetrapod bite ever.",
+      "segment": "body",
+      "pose": "shocked",
+      "depth_start": 1350,
+      "depth_end": 1950,
+      "era": "MIOCENE • 12M YRS",
+      "badge": "LIVYATAN • 14 IN TEETH",
+      "source": "Lambert et al. 2010, Nature"
+    },
+    {
+      "name": "L11_loop_meg",
+      "file": "voice/L11_loop_meg.wav",
+      "text": "Wait. Feel that rumble in your chest? That's not the whale.",
+      "segment": "body",
+      "pose": "shocked",
+      "depth_start": 1950,
+      "depth_end": 2600,
+      "era": "SONAR ANOMALY",
+      "badge": "MASSIVE CONTACT",
+      "source": ""
+    },
+    {
+      "name": "S09_meg",
+      "file": "voice_short/S09_meg.wav",
+      "text": "Otodus megalodon. Twenty-twenty-five experts say nearly eighty feet long. Newborn babies hit twelve feet. Diabolical.",
+      "segment": "body",
+      "pose": "pointing",
+      "depth_start": 2600,
+      "depth_end": 3400,
+      "era": "MIOCENE • 23-3.6M YRS",
+      "badge": "MEGALODON • UP TO 80 FT",
+      "source": "Shimada et al. 2025"
+    },
+    {
+      "name": "T10_debate",
+      "file": "voice_tight/T10_debate.wav",
+      "text": "Megalodon versus Livyatan. Who survives? Drop your pick below.",
+      "segment": "body",
+      "pose": "talking",
+      "depth_start": 3400,
+      "depth_end": 3600,
+      "era": "APEX SHOWDOWN",
+      "badge": "WHO SURVIVES?",
+      "source": ""
+    },
+    {
+      "name": "L15_follow",
+      "file": "voice/L15_follow.wav",
+      "text": "And follow if you dare survive the giant bug swamp next.",
+      "segment": "body",
+      "pose": "deadpan",
+      "depth_start": 3600,
+      "depth_end": 3600,
+      "era": "NEXT ERA",
+      "badge": "EP 02: GIANT BUGS",
+      "source": ""
+    },
+    {
+      "name": "T12_loop_bridge",
+      "file": "voice_tight/T12_loop_bridge.wav",
+      "text": "Next time cold water brushes your ankle, mate, just be bloody glad",
+      "segment": "loop_bridge",
+      "pose": "talking",
+      "depth_start": 3600,
+      "depth_end": 0,
+      "era": "ASCENDING",
+      "badge": "SURFACE BREACH",
+      "source": ""
+    }
+  ]
+}

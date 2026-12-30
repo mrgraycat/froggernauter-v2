@@ -1,0 +1,76 @@
+{
+  "episode": "ep01-prehistoric-ocean",
+  "video": "episodes/ep01-prehistoric-ocean/out/ep01-prehistoric-ocean.mp4",
+  "duration_s": 64.367,
+  "loop_seam_mean_abs_diff": 43.236,
+  "loop_seam_note": "standalone should end on the same visual as it opens",
+  "longest_hud_strings": {
+    "longest_meter": {
+      "line": "T10_debate",
+      "meter": [
+        "DEPTH 3,400 FT",
+        "DEPTH 3,600 FT"
+      ],
+      "badge": "WHO SURVIVES?",
+      "source": "",
+      "era": "APEX SHOWDOWN",
+      "text": "Megalodon versus Livyatan. Who survives? Drop your pick below."
+    },
+    "longest_badge": {
+      "line": "S03_dunk",
+      "meter": [
+        "DEPTH 140 FT",
+        "DEPTH 320 FT"
+      ],
+      "badge": "DUNKLEOSTEUS \u2022 5,000+ N",
+      "source": "Engelman 2023; Anderson 2007",
+      "era": "DEVONIAN \u2022 360M YRS",
+      "text": "Three hundred sixty million years ago. Thirteen-foot Dunkleosteus. Bone blades packing five thousand Newtons."
+    },
+    "longest_source": {
+      "line": "S03_dunk",
+      "meter": [
+        "DEPTH 140 FT",
+        "DEPTH 320 FT"
+      ],
+      "badge": "DUNKLEOSTEUS \u2022 5,000+ N",
+      "source": "Engelman 2023; Anderson 2007",
+      "era": "DEVONIAN \u2022 360M YRS",
+      "text": "Three hundred sixty million years ago. Thirteen-foot Dunkleosteus. Bone blades packing five thousand Newtons."
+    },
+    "longest_era": {
+      "line": "S09_meg",
+      "meter": [
+        "DEPTH 2,600 FT",
+        "DEPTH 3,400 FT"
+      ],
+      "badge": "MEGALODON \u2022 UP TO 80 FT",
+      "source": "Shimada et al. 2025",
+      "era": "MIOCENE \u2022 23-3.6M YRS",
+      "text": "Otodus megalodon. Twenty-twenty-five experts say nearly eighty feet long. Newborn babies hit twelve feet. Diabolical."
+    },
+    "longest_caption_line": {
+      "line": "S09_meg",
+      "meter": [
+        "DEPTH 2,600 FT",
+        "DEPTH 3,400 FT"
+      ],
+      "badge": "MEGALODON \u2022 UP TO 80 FT",
+      "source": "Shimada et al. 2025",
+      "era": "MIOCENE \u2022 23-3.6M YRS",
+      "text": "Otodus megalodon. Twenty-twenty-five experts say nearly eighty feet long. Newborn babies hit twelve feet. Diabolical."
+    }
+  },
+  "decode": "DECODE_OK",
+  "mean_volume_db": -15.8,
+  "max_volume_db": -1.5,
+  "size_mb": 32.97,
+  "checks": {
+    "decode_ok": true,
+    "size_under_40mb": true,
+    "mean_in_-15.5_to_-16.0": true,
+    "peak_at_or_below_-1.0": true,
+    "standalone_62_to_70s": true
+  },
+  "all_auto_checks_pass": true
+}

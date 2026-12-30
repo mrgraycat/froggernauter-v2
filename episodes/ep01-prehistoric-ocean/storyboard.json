@@ -1,0 +1,226 @@
+{
+  "episode_id": "ep01-prehistoric-ocean",
+  "title": "POV: Dropped in the Prehistoric Ocean",
+  "series": "POV Survival",
+  "part": 1,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "sprites_dir": "assets/fn_sprites",
+  "vo_timeline": "audio/vo_timeline.json",
+  "standalone_vo": "audio/standalone_vo.wav",
+  "main_body_vo": "audio/main_body_vo.wav",
+  "loop_bridge_vo": "audio/loop_bridge_vo.wav",
+  "output_mp4": "out/ep01-prehistoric-ocean.mp4",
+  "chapter_manifest": "out/chapter_manifest.json",
+  "shots": [
+    {
+      "clip": "clips/clip01_abyss_drop.mp4",
+      "clip_start": 0,
+      "dur": 2.6,
+      "zoom0": 1.02,
+      "zoom1": 1.1,
+      "shake": 6,
+      "sfx": "boom"
+    },
+    {
+      "clip": "clips/clip06_abyss_shadow.mp4",
+      "clip_start": 0.5,
+      "dur": 2.3,
+      "zoom0": 1,
+      "zoom1": 1.07,
+      "shake": 0,
+      "sfx": "sonar"
+    },
+    {
+      "clip": "clips/clip01_abyss_drop.mp4",
+      "clip_start": 2.8,
+      "dur": 2.6,
+      "zoom0": 1.04,
+      "zoom1": 1.11,
+      "shake": 0,
+      "sfx": "whoosh"
+    },
+    {
+      "clip": "clips/clip06_abyss_shadow.mp4",
+      "clip_start": 3,
+      "dur": 2.5,
+      "zoom0": 1.06,
+      "zoom1": 1,
+      "shake": 0,
+      "sfx": "sonar"
+    },
+    {
+      "clip": "clips/clip02_dunkleosteus.mp4",
+      "clip_start": 0,
+      "dur": 2.8,
+      "zoom0": 1,
+      "zoom1": 1.09,
+      "shake": 8,
+      "sfx": "boom"
+    },
+    {
+      "clip": "clips/clip02_dunkleosteus.mp4",
+      "clip_start": 3.2,
+      "dur": 2.6,
+      "zoom0": 1.14,
+      "zoom1": 1.04,
+      "shake": 5,
+      "sfx": "whoosh"
+    },
+    {
+      "clip": "clips/clip02_dunkleosteus.mp4",
+      "clip_start": 1.4,
+      "dur": 2.5,
+      "zoom0": 1.08,
+      "zoom1": 1.16,
+      "shake": 4,
+      "sfx": "sonar"
+    },
+    {
+      "clip": "clips/clip06_abyss_shadow.mp4",
+      "clip_start": 1.2,
+      "dur": 2.4,
+      "zoom0": 1,
+      "zoom1": 1.12,
+      "shake": 0,
+      "sfx": "whoosh"
+    },
+    {
+      "clip": "clips/clip03_mosasaurus_glide.mp4",
+      "clip_start": 0,
+      "dur": 2.4,
+      "zoom0": 1.04,
+      "zoom1": 1,
+      "shake": 6,
+      "sfx": "boom"
+    },
+    {
+      "clip": "clips/clip03_mosasaurus_glide.mp4",
+      "clip_start": 2.6,
+      "dur": 3.2,
+      "zoom0": 1,
+      "zoom1": 1.08,
+      "shake": 0,
+      "sfx": "sonar"
+    },
+    {
+      "clip": "clips/clip04_mosasaurus_jaws.mp4",
+      "clip_start": 0.2,
+      "dur": 3.4,
+      "zoom0": 1.02,
+      "zoom1": 1.12,
+      "shake": 9,
+      "sfx": "boom"
+    },
+    {
+      "clip": "clips/clip06_abyss_shadow.mp4",
+      "clip_start": 2.5,
+      "dur": 2.7,
+      "zoom0": 1.02,
+      "zoom1": 1.12,
+      "shake": 0,
+      "sfx": "whoosh"
+    },
+    {
+      "clip": "clips/clip05_livyatan_rise.mp4",
+      "clip_start": 0,
+      "dur": 3.4,
+      "zoom0": 1,
+      "zoom1": 1.09,
+      "shake": 7,
+      "sfx": "boom"
+    },
+    {
+      "clip": "clips/clip05_livyatan_rise.mp4",
+      "clip_start": 3.4,
+      "dur": 3.6,
+      "zoom0": 1.12,
+      "zoom1": 1.03,
+      "shake": 4,
+      "sfx": "sonar"
+    },
+    {
+      "clip": "clips/clip06_abyss_shadow.mp4",
+      "clip_start": 0,
+      "dur": 2.1,
+      "zoom0": 1,
+      "zoom1": 1.1,
+      "shake": 5,
+      "sfx": "boom"
+    },
+    {
+      "clip": "clips/clip07_megalodon_cruise.mp4",
+      "clip_start": 0,
+      "dur": 2.1,
+      "zoom0": 1.08,
+      "zoom1": 1.02,
+      "shake": 0,
+      "sfx": "whoosh"
+    },
+    {
+      "clip": "clips/clip07_megalodon_cruise.mp4",
+      "clip_start": 2.2,
+      "dur": 2.8,
+      "zoom0": 1,
+      "zoom1": 1.09,
+      "shake": 6,
+      "sfx": "boom"
+    },
+    {
+      "clip": "clips/clip08_megalodon_lunge.mp4",
+      "clip_start": 0,
+      "dur": 2.7,
+      "zoom0": 1.02,
+      "zoom1": 1.12,
+      "shake": 10,
+      "sfx": "boom"
+    },
+    {
+      "clip": "clips/clip08_megalodon_lunge.mp4",
+      "clip_start": 2.9,
+      "dur": 2.5,
+      "zoom0": 1.14,
+      "zoom1": 1.04,
+      "shake": 5,
+      "sfx": "sonar"
+    },
+    {
+      "clip": "clips/clip09_meg_vs_livyatan.mp4",
+      "clip_start": 0,
+      "dur": 2.7,
+      "zoom0": 1,
+      "zoom1": 1.08,
+      "shake": 6,
+      "sfx": "boom"
+    },
+    {
+      "clip": "clips/clip09_meg_vs_livyatan.mp4",
+      "clip_start": 3,
+      "dur": 2.7,
+      "zoom0": 1.1,
+      "zoom1": 1.02,
+      "shake": 0,
+      "sfx": "whoosh"
+    },
+    {
+      "clip": "clips/clip04_mosasaurus_jaws.mp4",
+      "clip_start": 3.2,
+      "dur": 3.3,
+      "zoom0": 1,
+      "zoom1": 1.1,
+      "shake": 4,
+      "sfx": "sonar"
+    },
+    {
+      "clip": "clips/clip10_surface_loop.mp4",
+      "clip_start": 0,
+      "dur": 6,
+      "zoom0": 1,
+      "zoom1": 1.08,
+      "shake": 3,
+      "sfx": "whoosh"
+    }
+  ],
+  "anim_dir": "work/fn_anim"
+}

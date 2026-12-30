@@ -1,0 +1,11 @@
+# Render + QA (CPU only)
+numpy>=1.26
+Pillow>=10.0
+soundfile>=0.12
+opencv-python-headless>=4.8   # optional: faster chroma key; extract_fn_anim.py falls back to PIL if missing
+
+# Voice prep + ChatterboxTTS voice generation
+librosa>=0.10
+# chatterbox-tts and torch are only needed to generate NEW voice lines:
+#   pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+#   pip install chatterbox-tts

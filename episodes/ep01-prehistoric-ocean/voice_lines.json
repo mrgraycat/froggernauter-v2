@@ -1,0 +1,84 @@
+{
+  "lines": [
+    {
+      "name": "L01_hook",
+      "text": "This prehistoric ocean isn't what's waiting underneath you. Oi. Look down.",
+      "seed": 21
+    },
+    {
+      "name": "L02_sensory",
+      "text": "Your boots aren't touching bottom. Feel that cold current tugging at your ankles?",
+      "seed": 21
+    },
+    {
+      "name": "L03_dunk_intro",
+      "text": "Three hundred sixty million years ago, a thirteen-foot armored fish called Dunkleosteus ruled here.",
+      "seed": 21
+    },
+    {
+      "name": "L04_dunk_bite",
+      "text": "No teeth. Just self-sharpening bone blades packing over five thousand Newtons of bite force.",
+      "seed": 21
+    },
+    {
+      "name": "L05_loop_mosa",
+      "text": "Reckon that armored jaw finishes you? Wrong. Look fifty feet below it.",
+      "seed": 21
+    },
+    {
+      "name": "L06_mosa_intro",
+      "text": "Welcome to the Late Cretaceous, mate. That forty-foot shadow is Mosasaurus.",
+      "seed": 21
+    },
+    {
+      "name": "L07_mosa_teeth",
+      "text": "A giant sea lizard with a six-foot skull and extra teeth in the roof of its mouth. Once it grabs you, you only go down.",
+      "seed": 21
+    },
+    {
+      "name": "L08_loop_abyss",
+      "text": "Still holding your breath? Don't bother. Keep sinking.",
+      "seed": 21
+    },
+    {
+      "name": "L09_livy_intro",
+      "text": "Twelve million years ago off Peru, a fifty-foot killer sperm whale called Livyatan hunted this abyss.",
+      "seed": 21
+    },
+    {
+      "name": "L10_livy_teeth",
+      "text": "Fourteen-inch teeth, nearly five inches thick. The biggest biting teeth of any four-limbed animal ever found.",
+      "seed": 21
+    },
+    {
+      "name": "L11_loop_meg",
+      "text": "Wait. Feel that rumble in your chest? That's not the whale.",
+      "seed": 21
+    },
+    {
+      "name": "L12_meg_intro",
+      "text": "That's Otodus megalodon. A twenty-twenty-five study by twenty-nine experts says it may have hit nearly eighty feet long.",
+      "seed": 21
+    },
+    {
+      "name": "L13_meg_scale",
+      "text": "Four times a great white. Even its newborn babies reached twelve feet. Proper diabolical.",
+      "seed": 21
+    },
+    {
+      "name": "L14_debate",
+      "text": "Megalodon versus Livyatan in open water. Who walks away? Drop your pick in the comments.",
+      "seed": 21
+    },
+    {
+      "name": "L15_follow",
+      "text": "And follow if you dare survive the giant bug swamp next.",
+      "seed": 21
+    },
+    {
+      "name": "L16_loop_bridge",
+      "text": "Because next time cold water brushes your ankle, mate, just be bloody glad",
+      "seed": 21
+    }
+  ]
+}

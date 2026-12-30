@@ -1,0 +1,15 @@
+{
+  "episode_id": "ep01-prehistoric-ocean",
+  "title": "POV: Dropped in the Prehistoric Ocean",
+  "series": "POV Survival",
+  "part": 1,
+  "standalone_mp4": "episodes/ep01-prehistoric-ocean/out/ep01-prehistoric-ocean.mp4",
+  "standalone_duration_s": 64.377,
+  "chapter_body_duration_s": 59.803,
+  "loop_bridge_duration_s": 4.574,
+  "main_body_vo": "episodes/ep01-prehistoric-ocean/audio/main_body_vo.wav",
+  "loop_bridge_vo": "episodes/ep01-prehistoric-ocean/audio/loop_bridge_vo.wav",
+  "storyboard_json": "episodes/ep01-prehistoric-ocean/storyboard.json",
+  "host_mode": "fluid_animated_loops_v2_fn_cam",
+  "compilation_notes": "Run assemble_short.py --mode chapter to render the clean loop-free chapter for 10+ min YouTube compilations."
+}
