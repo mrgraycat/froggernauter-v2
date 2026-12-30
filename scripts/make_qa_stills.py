@@ -57,6 +57,7 @@ def main():
     ap.add_argument("--episode", required=True)
     ap.add_argument("--video", default=None)
     ap.add_argument("--chapter", action="store_true", help="QA the chapter render instead of the standalone")
+    ap.add_argument('--preflight', action='store_true')
     a = ap.parse_args()
     EP = os.path.abspath(a.episode)
     slug = os.path.basename(EP)
@@ -66,13 +67,37 @@ def main():
     video = a.video or os.path.join(EP, sb["output_mp4"])
     if a.chapter and not a.video:
         video = video.replace(".mp4", "_chapter.mp4")
-    if not os.path.exists(video):
+    if not a.preflight and not os.path.exists(video):
         sys.exit(f"Missing video: {video}")
     qa = os.path.join(EP, "qa")
     os.makedirs(qa, exist_ok=True)
     tmp = os.path.join(REPO_ROOT, "work", "qa_tmp", slug)
     os.makedirs(tmp, exist_ok=True)
-    dur = probe_duration(video)
+    if a.preflight:
+        from assemble_short import render_video, resolve_sb_paths, build_caption_chunks, FONT_CAPTION
+        dur = round(tl['total_duration_s'] * 30) / 30
+        samples = {}
+        def sample(t):
+            i = min(round(dur * 30)-1, round(t*30))
+            return samples.setdefault(i, os.path.join(tmp, f'{i}.png'))
+        for i in range(12):
+            sample((i + .5)*dur/12)
+        sample(0)
+        sample(dur-1/30)
+        for line in tl['lines']:
+            for frac in (.08, .5, .92):
+                sample(line['start_s'] + frac*(line['end_s']-line['start_s']))
+        font = ImageFont.truetype(FONT_CAPTION, 76)
+        widest = max(build_caption_chunks(tl['lines']), key=lambda c: font.getlength(' '.join(w[0] for w in c['words']).upper()))
+        sample((widest['start']+widest['end'])/2)
+        resolved = json.loads(json.dumps(sb))
+        resolve_sb_paths(resolved, sb_path)
+        render_video(resolved, samples=samples)
+        def get_frame(path, t, out):
+            return Image.open(sample(t)).convert('RGB')
+    else:
+        dur = probe_duration(video)
+        get_frame = grab
     report = {"episode": slug, "video": os.path.relpath(video, REPO_ROOT), "duration_s": round(dur, 3)}
 
     # 1. Contact sheet: 12 frames, 4 columns x 3 rows
@@ -82,14 +107,14 @@ def main():
     n = cols * rows
     for i in range(n):
         t = (i + 0.5) * dur / n
-        fr = grab(video, t, os.path.join(tmp, f"cs_{i}.jpg")).resize((cw, ch), Image.LANCZOS)
+        fr = get_frame(video, t, os.path.join(tmp, f"cs_{i}.jpg")).resize((cw, ch), Image.LANCZOS)
         label(fr, f"{t:.1f}s", 30)
         sheet.paste(fr, ((i % cols) * cw, (i // cols) * ch))
     sheet.save(os.path.join(qa, "contact_sheet.jpg"), quality=90)
 
     # 2. Loop seam: last vs first frame
-    last = grab(video, dur - 1.0 / 30.0, os.path.join(tmp, "last.jpg"))
-    first = grab(video, 0.0, os.path.join(tmp, "first.jpg"))
+    last = get_frame(video, dur - 1.0 / 30.0, os.path.join(tmp, "last.jpg"))
+    first = get_frame(video, 0.0, os.path.join(tmp, "first.jpg"))
     diff = ImageChops.difference(last, first)
     stat = ImageStat.Stat(diff)
     mean_diff = sum(stat.mean) / 3.0
@@ -131,6 +156,8 @@ def main():
             continue
         seen.add(key)
         picks.append([[k], l])
+    if a.preflight:
+        picks.append([['widest chunk'], dict(name='chunk', start_s=widest['start'], end_s=widest['end'])])
     pw, ph = 540, 960
     hud = Image.new("RGB", (len(picks) * pw, ph), (5, 14, 24))
     longest = {}
@@ -141,7 +168,7 @@ def main():
         else:
             frac = 0.5
         t = float(l["start_s"]) + frac * (float(l["end_s"]) - float(l["start_s"]))
-        fr = grab(video, t, os.path.join(tmp, f"hud_{i}.jpg")).resize((pw, ph), Image.LANCZOS)
+        fr = get_frame(video, t, os.path.join(tmp, f"hud_{i}.jpg")).resize((pw, ph), Image.LANCZOS)
         label(fr, f"{'+'.join(keys)} @ {t:.1f}s", 28)
         hud.paste(fr, (i * pw, 0))
     for k, l in cands.items():
@@ -153,6 +180,8 @@ def main():
     hud.save(os.path.join(qa, "hud_max_width.jpg"), quality=92)
     report["longest_hud_strings"] = longest
 
+    if a.preflight:
+        return
     # 4. Decode, loudness, size
     dec = run(["ffmpeg", "-v", "error", "-i", video, "-f", "null", "-"])
     report["decode"] = "DECODE_OK" if dec.returncode == 0 and not dec.stderr.strip() else "DECODE_ERRORS"

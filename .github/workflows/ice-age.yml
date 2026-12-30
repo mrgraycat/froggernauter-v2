@@ -1,65 +1,87 @@
-name: Ice Age handoff
+name: Ice Age stills first
 on:
   push:
     branches: [preview/ep03-ice-age]
-    paths: ['episodes/ep03-ice-age/CLIPS.md', 'episodes/ep03-ice-age/voice_lines.json', '.github/workflows/ice-age.yml']
+    paths: ['episodes/ep03-ice-age/voice_lines.json', '.github/workflows/ice-age.yml', 'episodes/ep03-ice-age/clips/**']
 permissions:
   contents: read
 jobs:
-  request:
+  preflight:
+    if: github.repository == 'mrgraycat/froggernauter-v2'
     runs-on: ubuntu-latest
+    timeout-minutes: 180
     permissions:
-      contents: read
+      contents: write
       issues: write
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          test "$GITHUB_REPOSITORY" = mrgraycat/froggernauter-v2
-          if gh api repos/$GITHUB_REPOSITORY/issues/1/comments --paginate --jq '.[].body' | grep -Fq '[Need Clips] Please deliver `01.mp4`'; then exit 0; fi
-          cat > /tmp/update <<EOF
-          [Freemilk] ep03-ice-age update
-          - Repo: mrgraycat/froggernauter-v2
-          - Branch: preview/ep03-ice-age
-          - Commit SHA: $GITHUB_SHA
-          - Stage: script
-          - Stills-First QA Contact Sheet: qa/contact_sheet.jpg pending
-          - HUD Max-Width Check: qa/hud_max_width.jpg pending
-          - Loop Seam: qa/loop_seam.jpg pending
-          - Actions Artifact Link: pending
-          - Checks: duration pending | mean pending | peak pending | size pending | decode pending
-          - Known issues / questions: Awaiting moving footage; no MP4 rendered.
-          - Status: IN PROGRESS
-
-          EOF
-          cat episodes/ep03-ice-age/CLIPS.md >> /tmp/update
-          gh issue comment 1 --body-file /tmp/update
-  voice:
-    runs-on: ubuntu-latest
-    timeout-minutes: 120
     env:
       EP: episodes/ep03-ice-age
     steps:
       - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y ffmpeg
           pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
-          pip install chatterbox-tts==0.1.2 'huggingface-hub<1' 'numpy<2' 'opencv-python-headless<4.12' Pillow
+          pip install chatterbox-tts==0.1.2 'huggingface-hub<1' 'numpy<2' 'opencv-python-headless<4.12' Pillow pyyaml
+          mkdir -p "$EP/out"
           python scripts/generate_fn_voice.py "$EP/voice_lines.json" --out "$EP/voice"
           python "$EP/cues.py"
           python scripts/prep_audio.py --episode "$EP"
+          python scripts/lint_repo.py
+          python scripts/extract_fn_anim.py
+          ffmpeg -v error -y -ss 2 -i "$EP/clips/06.mp4" -frames:v 1 "$EP/out/thumb_bg_raw.jpg"
+          python scripts/make_thumb.py --episode "$EP" --part 3 --line1 'TRAPPED IN THE' --line2 'ICE AGE'
+          python scripts/make_qa_stills.py --episode "$EP" --preflight
       - uses: actions/upload-artifact@v4
+        id: stills
         with:
-          name: ice-age-voice
+          name: ep03-preflight
           path: |
-            episodes/ep03-ice-age/line_specs.json
+            episodes/ep03-ice-age/qa/*.jpg
+            episodes/ep03-ice-age/out/*_thumb.jpg
             episodes/ep03-ice-age/audio/*_vo.wav
             episodes/ep03-ice-age/audio/vo_timeline.json
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          LINK: ${{ steps.stills.outputs.artifact-url }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f "$EP"/{qa/{contact_sheet,hud_max_width,loop_seam}.jpg,out/ep03-ice-age_thumb.jpg,line_specs.json,audio/{main_body_vo.wav,loop_bridge_vo.wav,standalone_vo.wav,vo_timeline.json}}
+          git diff --cached --quiet || git commit -m 'Stage Ice Age polished stems, poster and preflight stills'
+          git push origin HEAD:preview/ep03-ice-age
+          SHA=$(git rev-parse HEAD)
+          BASE=https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$SHA/$EP/qa
+          gh issue comment 1 --body-file - <<EOF
+          [Freemilk] ep03-ice-age update
+          - Repo: mrgraycat/froggernauter-v2
+          - Branch: preview/ep03-ice-age
+          - Commit SHA: $SHA
+          - Stage: stills-first QA
+          - Stills-First QA Contact Sheet: ![contact_sheet.jpg]($BASE/contact_sheet.jpg)
+          - HUD Max-Width Check: ![hud_max_width.jpg]($BASE/hud_max_width.jpg)
+          - Loop Seam: ![loop_seam.jpg]($BASE/loop_seam.jpg)
+          - Actions Artifact Link: $LINK
+          - Checks: duration pending | mean pending | peak pending | size pending | decode pending
+          - Known issues / questions: Lint passed. Awaiting visual inspection before MP4 encoding.
+          - Status: IN PROGRESS
+          EOF
+      - if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue comment 1 --body-file - <<EOF
+          [Freemilk] ep03-ice-age update
+          - Repo: mrgraycat/froggernauter-v2
+          - Branch: preview/ep03-ice-age
+          - Commit SHA: $GITHUB_SHA
+          - Stage: voice / stills-first QA
+          - Stills-First QA Contact Sheet: pending
+          - HUD Max-Width Check: pending
+          - Loop Seam: pending
+          - Actions Artifact Link: none confirmed
+          - Checks: duration pending | mean pending | peak pending | size pending | decode pending
+          - Known issues / questions: Preflight failed. See https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID
+          - Status: BLOCKED
+          EOF

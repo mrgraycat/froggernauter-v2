@@ -924,7 +924,7 @@ def composite_fn_cam(frame, host_im, cam, t, rms_v, recoil_x=0, recoil_y=0, host
     frame.alpha_composite(panel, (FN_CAM_X, FN_CAM_Y))
 
 
-def render_video(sb: dict, mode: str = "standalone"):
+def render_video(sb: dict, mode: str = "standalone", samples=None):
     with open(sb["vo_timeline"]) as fh:
         tl = json.load(fh)
 
@@ -1005,7 +1005,7 @@ def render_video(sb: dict, mode: str = "standalone"):
         "-movflags", "+faststart", "-shortest",
         out_mp4
     ]
-    enc = subprocess.Popen(enc_cmd, stdin=subprocess.PIPE)
+    enc = subprocess.Popen(enc_cmd, stdin=subprocess.PIPE) if samples is None else None
 
     # Track action transitions for smooth 6-frame cross-dissolve
     CROSSFADE_FRAMES = 6
@@ -1242,8 +1242,14 @@ def render_video(sb: dict, mode: str = "standalone"):
                 flash = Image.new("RGBA", (W, H), (0, 229, 255, 38))
                 frame.alpha_composite(flash)
 
-            enc.stdin.write(frame.convert("RGB").tobytes())
+            if samples is not None:
+                if g_f in samples:
+                    frame.convert('RGB').save(samples[g_f])
+            else:
+                enc.stdin.write(frame.convert('RGB').tobytes())
 
+    if samples is not None:
+        return
     enc.stdin.close()
     ret = enc.wait()
     if ret != 0:
