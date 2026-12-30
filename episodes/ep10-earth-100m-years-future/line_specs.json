@@ -1,0 +1,17 @@
+{
+  "lines": [
+    {"name":"L01","file":"voice/L01.wav","text":"Look at that coastline, mate. It won't stay put.","segment":"body","pose":"deadpan","era":"POSSIBLE FUTURE","badge":"COASTLINE MOVES","source":"","depth_start":100,"depth_end":100},
+    {"name":"L02","file":"voice/L02.wav","text":"A hundred million years on, continents may sit in very different places.","segment":"body","pose":"talking","era":"POSSIBLE FUTURE","badge":"100M YEARS","source":"FARNSWORTH ET AL 2023","depth_start":100,"depth_end":100},
+    {"name":"L03","file":"voice/L03.wav","text":"No one knows the exact map; long-range plate routes are uncertain.","segment":"body","pose":"deadpan","era":"POSSIBLE FUTURE","badge":"MAP UNCERTAIN","source":"FARNSWORTH ET AL 2023","depth_start":100,"depth_end":100},
+    {"name":"L04","file":"voice/L04.wav","text":"One model builds Pangaea Ultima—but around 250 million years from now.","segment":"body","pose":"pointing","era":"POSSIBLE FUTURE","badge":"PANGAEA ULTIMA","source":"FARNSWORTH ET AL 2023","depth_start":100,"depth_end":250},
+    {"name":"L05","file":"voice/L05.wav","text":"That isn't a forecast for our hundred-million-year horizon, just one scenario.","segment":"body","pose":"deadpan","era":"POSSIBLE FUTURE","badge":"SCENARIO NOT FORECAST","source":"FARNSWORTH ET AL 2023","depth_start":250,"depth_end":100},
+    {"name":"L06","file":"voice/L06.wav","text":"Other researchers sketch different futures; every map here wears a question mark.","segment":"body","pose":"talking","era":"POSSIBLE FUTURE","badge":"OTHER MAPS POSSIBLE","source":"FARNSWORTH ET AL 2023","depth_start":100,"depth_end":250},
+    {"name":"L07","file":"voice/L07.wav","text":"Move the land, shift ocean paths; models test how those pieces might interact.","segment":"body","pose":"pointing","era":"POSSIBLE FUTURE","badge":"OCEAN PATHS SHIFT","source":"FARNSWORTH ET AL 2023","depth_start":250,"depth_end":250},
+    {"name":"L08","file":"voice/L08.wav","text":"The study varies carbon dioxide and solar energy to explore possible climates.","segment":"body","pose":"talking","era":"POSSIBLE FUTURE","badge":"CO₂ + SUNLIGHT","source":"FARNSWORTH ET AL 2023","depth_start":250,"depth_end":250},
+    {"name":"L09","file":"voice/L09.wav","text":"Those warming maps are model results, not a promise of exact temperatures.","segment":"body","pose":"deadpan","era":"POSSIBLE FUTURE","badge":"MODEL SCENARIO","source":"FARNSWORTH ET AL 2023","depth_start":250,"depth_end":250},
+    {"name":"L10","file":"voice/L10.wav","text":"Your route across this new sea is pure speculation.","segment":"body","pose":"shocked","era":"POSSIBLE FUTURE","badge":"SPECULATIVE POV","source":"","depth_start":100,"depth_end":100},
+    {"name":"L11","file":"voice/L11.wav","text":"Would you sail toward joined continents or stay among scattered islands? Pick your map.","segment":"body","pose":"pointing","era":"POSSIBLE FUTURE","badge":"YOUR CALL","source":"","depth_start":100,"depth_end":100},
+    {"name":"L12","file":"voice/L12.wav","text":"Follow if you want the season stitched together; this is our last deep-time stop.","segment":"body","pose":"talking","era":"POSSIBLE FUTURE","badge":"SEASON FINALE","source":"","depth_start":100,"depth_end":100},
+    {"name":"L13","file":"voice/L13.wav","text":"And when the coast starts to move, mate, just","segment":"loop_bridge","pose":"deadpan","era":"POSSIBLE FUTURE","badge":"COASTLINE MOVES","source":"","depth_start":100,"depth_end":100}
+  ]
+}
