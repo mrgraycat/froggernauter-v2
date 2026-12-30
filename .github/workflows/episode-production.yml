@@ -17,6 +17,7 @@ on:
       - 'voice/ben-barkimedes-ref-clip.wav'
       - 'requirements.txt'
   workflow_dispatch:
+  workflow_call:
 permissions:
   contents: write
   issues: write
