@@ -4,21 +4,21 @@
 
 **L01 — Hook:** The trees have gone quiet, mate. Hot fern stink catches your throat. Something enormous is coming.
 
-**L02:** Keep low. A Diplodocus blocks the track; feel each footfall shake the soil.
+**L02:** Keep low. Each Diplodocus footfall shakes the soil.
 
 **L03:** Twenty-six metres from nose to whip-tail. Subtle as a bloody cliff, mate.
 
-**L04:** Late Jurassic: Diplodocus lived 152 to 145 million years ago.
+**L04:** Late Jurassic, 152 to 145 million years ago.
 
 **L05:** That neck reaches high and low vegetation while its feet stay put.
 
-**L06:** A moving horizon above your head—not a bloody crane.
+**L06:** A moving horizon, not a bloody crane.
 
 **L07:** Now the ferns part. Allosaurus: nearly ten metres long.
 
 **L08:** Stegosaurus and Diplodocus were on the menu. Bite marks don't settle hunting or scavenging.
 
-**L09:** No fossil records this exact showdown. This scene's an imagined reconstruction.
+**L09:** No fossil records this exact showdown. It's imagined.
 
 **L10:** The Diplodocus turns; its whip-tail sweeps across your path as the hunter watches.
 
