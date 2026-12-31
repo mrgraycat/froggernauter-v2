@@ -1,0 +1,117 @@
+name: EP05 post-review QA and chapter package
+on:
+  push:
+    branches:
+      - preview/ep05-cretaceous-hell
+    paths:
+      - '.github/approvals/ep05-cretaceous-hell.runid'
+  workflow_dispatch:
+    inputs:
+      preview_run_id:
+        description: Actions run ID that created the producer-preview artifact
+        required: true
+        type: string
+      producer_reviewed:
+        description: Confirm the producer has watched the preview before QA begins
+        required: true
+        type: boolean
+        default: false
+permissions:
+  actions: read
+  contents: read
+jobs:
+  qa-and-chapter:
+    if: (github.event_name == 'push' || inputs.producer_reviewed == true) && github.repository == 'mrgraycat/froggernauter-v2'
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      EP: episodes/ep05-cretaceous-hell
+      SLUG: ep05-cretaceous-hell
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - name: Read approved preview run ID
+        id: preview
+        if: github.event_name == 'push'
+        shell: bash
+        run: |
+          set -euo pipefail
+          run_id="$(tr -d '[:space:]' < .github/approvals/ep05-cretaceous-hell.runid)"
+          [[ "$run_id" =~ ^[0-9]+$ ]] || { echo "Invalid preview run ID: $run_id" >&2; exit 1; }
+          printf 'run_id=%s\n' "$run_id" >> "$GITHUB_OUTPUT"
+      - name: Download the reviewed producer preview artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: ep05-cretaceous-hell-producer-preview
+          run-id: ${{ github.event_name == 'push' && steps.preview.outputs.run_id || inputs.preview_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: _producer_preview
+      - name: Restore preview media and timeline for QA
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$EP/out" "$EP/audio"
+          find_one() {
+            local name="$1"
+            local path
+            path="$(find _producer_preview -type f -name "$name" -print -quit)"
+            test -n "$path" || { echo "Missing $name in preview artifact" >&2; exit 1; }
+            printf '%s' "$path"
+          }
+          cp "$(find_one "$SLUG.mp4")" "$EP/out/$SLUG.mp4"
+          cp "$(find_one "${SLUG}_thumb.jpg")" "$EP/out/${SLUG}_thumb.jpg"
+          cp "$(find_one chapter_manifest.json)" "$EP/out/chapter_manifest.json"
+          for name in standalone_vo.wav main_body_vo.wav loop_bridge_vo.wav vo_timeline.json; do
+            cp "$(find_one "$name")" "$EP/audio/$name"
+          done
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - name: Install FFmpeg and render dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Run post-review standalone QA and lint
+        run: |
+          python scripts/make_qa_stills.py --episode "$EP"
+          python scripts/lint_repo.py
+      - name: Render the clean loop-free chapter
+        run: |
+          python scripts/extract_fn_anim.py
+          python scripts/assemble_short.py --storyboard "$EP/storyboard.json" --mode chapter --crf 21
+          ffmpeg -v error -i "$EP/out/${SLUG}_chapter.mp4" -f null -
+          python - "$EP" "$SLUG" <<'PY'
+          import json, pathlib, subprocess, sys
+          ep = pathlib.Path(sys.argv[1])
+          slug = sys.argv[2]
+          manifest = json.loads((ep / 'out/chapter_manifest.json').read_text())
+          chapter = ep / 'out' / f'{slug}_chapter.mp4'
+          duration = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(chapter)], text=True).strip())
+          expected = float(manifest['chapter_body_duration_s'])
+          assert abs(duration - expected) <= 0.25, (duration, expected)
+          print(f'Chapter decoded; duration={duration:.3f}s, manifest={expected:.3f}s')
+          PY
+      - name: Upload post-review QA and chapter package
+        uses: actions/upload-artifact@v4
+        with:
+          name: ep05-cretaceous-hell-post-review-package
+          path: |
+            episodes/ep05-cretaceous-hell/out/ep05-cretaceous-hell.mp4
+            episodes/ep05-cretaceous-hell/out/ep05-cretaceous-hell_chapter.mp4
+            episodes/ep05-cretaceous-hell/out/ep05-cretaceous-hell_thumb.jpg
+            episodes/ep05-cretaceous-hell/out/chapter_manifest.json
+            episodes/ep05-cretaceous-hell/audio/standalone_vo.wav
+            episodes/ep05-cretaceous-hell/audio/main_body_vo.wav
+            episodes/ep05-cretaceous-hell/audio/loop_bridge_vo.wav
+            episodes/ep05-cretaceous-hell/audio/vo_timeline.json
+            episodes/ep05-cretaceous-hell/qa/contact_sheet.jpg
+            episodes/ep05-cretaceous-hell/qa/hud_max_width.jpg
+            episodes/ep05-cretaceous-hell/qa/loop_seam.jpg
+            episodes/ep05-cretaceous-hell/qa/qa_report.json
+          if-no-files-found: error
+          retention-days: 14

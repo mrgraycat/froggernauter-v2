@@ -4,11 +4,11 @@
 
 **L01 — Hook:** Oi, the river's gone still. That shape across the bank isn't a stump.
 
-**L02:** Hell Creek, Montana. A fossil ground where the first partial T. rex skeleton was found.
+**L02:** Hell Creek, Montana. Brown found a partial T. rex skeleton here in 1902.
 
 **L03:** Late Cretaceous North America, between 68 and 66 million years ago.
 
-**L04:** Tyrannosaurus rex could reach 12.3 metres, with a head around one and a half.
+**L04:** The museum puts an adult at 12.3 metres, head around one and a half.
 
 **L05:** Sixty teeth, each around thirty centimetres including the roots. Mate, mind your distance.
 
