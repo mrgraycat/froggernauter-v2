@@ -5,6 +5,7 @@ on:
       - preview/ep05-cretaceous-hell
     paths:
       - '.github/approvals/ep05-cretaceous-hell.runid'
+      - '.github/workflows/ep05-post-review-qa.yml'
   workflow_dispatch:
     inputs:
       preview_run_id:
